@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #181819 0%, #5384da 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+}
+
+.calculator {
+    background: #081423;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    width: 320px;
+    margin: 0 auto;
+}
+
+.display {
+    background: #000000eb;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.display-screen {
+    color: rgb(195, 190, 190);
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-align: right;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+    word-break: break-all;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    height: 64px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+    user-select: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-number {
+    background: #333;
+    color: white;
+}
+
+.btn-number:hover {
+    background: #404040;
+}
+
+.btn-operation {
+    background: #ff9500;
+    color: white;
+}
+
+.btn-operation:hover {
+    background: #ffad33;
+}
+
+.btn-operation.active {
+    background: white;
+    color: #ff9500;
+}
+
+.btn-equals {
+    background: #ff9500;
+    color: white;
+}
+
+.btn-equals:hover {
+    background: #ffad33;
+}
+
+.btn-secondary {
+    background: #a6a6a6;
+    color: black;
+}
+
+.btn-secondary:hover {
+    background: #bfbfbf;
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+.info {
+    margin-top: 24px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.info p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.keyboard-hint {
+    font-size: 0.875rem;
+    opacity: 0.7;
+}
+
+
+@media (max-width: 480px) {
+    .calculator {
+        width: 100%;
+        max-width: 320px;
+        padding: 20px;
+    }
+    
+    .btn {
+        height: 56px;
+        font-size: 1.125rem;
+    }
+    
+    .display-screen {
+        font-size: 2rem;
+        min-height: 50px;
+    }
+}
+
+
+.btn:focus {
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+
+.display-screen {
+    transition: all 0.1s ease;
+}
+
+.display-screen.flash {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+.display-screen.error {
+    color: #ff6b6b;
+}
